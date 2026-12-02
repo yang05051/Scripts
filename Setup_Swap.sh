@@ -70,12 +70,12 @@ else
     echo "Entry already exists in /etc/fstab. No changes needed there."
 fi
 
-# 7. Update /etc/sysctl.conf to optimize swappiness
+# 7. Update /etc/sysctl.d/daniel.conf to optimize swappiness
 echo "Changing memory swappiness to 10..."
-if ! grep -q 'vm.swappiness' /etc/sysctl.conf; then
-   echo 'vm.swappiness=10' >> /etc/sysctl.conf
+if ! grep -q 'vm.swappiness' /etc/sysctl.d/daniel.conf; then
+   echo 'vm.swappiness=10' >> /etc/sysctl.d/daniel.conf
 else
-   sed -i 's/^.*vm.swappiness.*$/vm.swappiness=10/g' /etc/sysctl.conf
+   sed -i 's/^.*vm.swappiness.*$/vm.swappiness=10/g' /etc/sysctl.d/daniel.conf
 fi
 
 # 8. Final Verification
@@ -86,5 +86,5 @@ swapon --show
 echo ""
 free -h
 echo ""
-sysctl -p | grep 'vm.swappiness'
+sysctl --system | grep 'vm.swappiness'
 echo ""
